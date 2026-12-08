@@ -36,8 +36,8 @@ Planning only — no app scaffolds until implementation starts.
 
 1. **OutageNet** — handoff, accept, outbox, idempotent mock HQ (template for sync honesty)
 2. **YardGate** — MeshServices + gate role + relay phone *(shipped: `apps/yardgate`)*
-3. **Event Floor** — single events demo app: Flow A (staff) + Flow B (gate); see `docs/EVENT_FLOOR_DEMO_PLAN.md`; **demo GIF per flow**
-4. **AgriMesh** — multi-hop batch carry (depends on comfort with group/relay from Event Floor Flow A)
+3. **Event Floor** — single events demo app: Flow A (staff) + Flow B (gate); see `docs/EVENT_FLOOR_DEMO_PLAN.md`; **demo GIF per flow** *(shipped: `apps/eventfloor` — add GIF assets for catalogue)*
+4. **AgriMesh** — multi-hop batch carry (depends on comfort with group/relay from Event Floor Flow A) *(shipped: `apps/agrimesh` — add `demo.gif` for catalogue)*
 
 ---
 
@@ -74,7 +74,7 @@ Planning only — no app scaffolds until implementation starts.
 | **A — Staff ops** | Event organiser | MLS staff group + OfflineID; dispatch over crowd relay (relay cannot read) |
 | **B — Gate sync** | Ticketing / gate POS | Shared **admission ledger** across scanners; idempotent mock platform ingest |
 
-**Catalogue bar (Satvik / Mizan parity):** End-to-end RN app, seeded reset, README scripts, **`demo-staff.gif`** + **`demo-gate.gif`**, root README embeds, CI matrix row.
+**Catalogue bar (Satvik / Mizan parity):** End-to-end RN app, seeded reset, README scripts, **`demo-staff.gif`** + **`demo-gate.gif`**, root README embeds (CI picks up new apps automatically; see the top of `.github/workflows/ci.yml`).
 
 **Flow A (short):** Security sends “Medic, Section B”; staff receiver gets it on **Bluetooth mesh** when cell is saturated; optional third phone relays.
 
