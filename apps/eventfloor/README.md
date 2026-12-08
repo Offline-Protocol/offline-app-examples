@@ -1,8 +1,12 @@
 # Event Floor
 
-Live-events demo app with **two flows** in one binary: **staff dispatch** when cell is saturated, and **gate admission sync** when scanners cannot reach the cloud. Everything runs over **Bluetooth mesh** (Mesh SDK 0.27) — no Wi‑Fi Direct payload, no accounts.
+Live-events demo app with **two flows** in one binary: **staff dispatch** when cell is saturated, and **gate admission sync** when scanners cannot reach the cloud. Everything runs over **Bluetooth mesh** (Mesh SDK 0.34) — no Wi‑Fi Direct payload, no accounts.
 
 Built on `@offline-app-examples/mesh` (rooms, MLS group mode, mesh relay) and `@offline-app-examples/ui`.
+
+![Event Floor Flow B — Android lead scanner and iOS gate scanner over Bluetooth mesh](./demo-gate.gif)
+
+![Event Floor Flow B — iOS gate scanner (ticket scans and duplicate detection)](./demo-staff.gif)
 
 ## Flow A — Staff dispatch
 
@@ -55,10 +59,6 @@ Use **physical phones** with Bluetooth on. Debug builds need Metro.
 ## Reset
 
 Clear app data or reinstall. Seeded tickets and staff PINs are fixed in `src/domain/`.
-
-## Catalogue GIFs
-
-Add `demo-staff.gif` and `demo-gate.gif` in this folder after recording on devices (root README embeds them).
 
 ## Tests
 
