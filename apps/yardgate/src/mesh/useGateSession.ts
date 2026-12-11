@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { GateSession, type YardCallbacks } from './gateSession';
 
-export function useGateSession(appId: string, callbacks: YardCallbacks) {
+export function useGateSession(appLabel: string, callbacks: YardCallbacks) {
   const latest = useRef(callbacks);
   latest.current = callbacks;
-  const [session] = useState(() => new GateSession(appId, () => latest.current));
+  const [session] = useState(() => new GateSession(appLabel, () => latest.current));
 
   useEffect(
     () => () => {

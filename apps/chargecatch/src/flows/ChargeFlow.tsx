@@ -20,7 +20,7 @@ import { HubScreen } from '../ui/HubScreen';
 import { TechScreen } from '../ui/TechScreen';
 import { ConnectingScreen } from '../ui/common';
 
-const APP_ID = 'chargecatch';
+const APP_LABEL = 'chargecatch';
 const RESEND_MS = 8_000;
 
 export type ChargeRole = 'hub' | 'charger' | 'tech';
@@ -70,7 +70,7 @@ export function ChargeFlow({
   }, []);
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (from, data) => {
       const msg = parseMeshMessage(data);
       if (!msg) return;

@@ -44,7 +44,7 @@ one Android) and say in the pull request what you tested.
 1. Create `apps/<your-app>/` with its own `package.json` (`"private": true`).
 2. Use a scoped name: `@offline-app-examples/<your-app>`.
 3. Provide the scripts Turbo runs: `typecheck`, `lint` and `test`.
-4. Give it a unique mesh `appId` (see the README section on app ids).
+4. Give it a unique mesh `appLabel` (see the README section on app labels).
 5. Write `apps/<your-app>/README.md`: what it shows, how to run it, how sync
    works, and the licensing note for `@offline-protocol/mesh-sdk`.
 
