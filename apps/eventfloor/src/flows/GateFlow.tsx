@@ -20,7 +20,7 @@ import { HostGateScreen } from '../ui/HostGateScreen';
 import { RelayScreen } from '../ui/RelayScreen';
 import { ScannerGateScreen } from '../ui/ScannerGateScreen';
 
-const APP_ID = 'eventfloor';
+const APP_LABEL = 'eventfloor';
 const RESEND_MS = 8_000;
 
 export type GateRole = 'host' | 'scanner' | 'relay';
@@ -62,10 +62,10 @@ export function GateFlow({
     });
   }, []);
 
-  const relay = useMeshRelay(APP_ID);
+  const relay = useMeshRelay(APP_LABEL);
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (from, data) => {
       const msg = parseGateMessage(data);
       if (!msg) return;

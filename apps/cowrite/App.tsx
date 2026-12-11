@@ -7,7 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { EditorScreen } from './src/ui/EditorScreen';
 import { HeroIllustration } from './src/ui/illustrations';
 
-const APP_ID = 'cowrite';
+const APP_LABEL = 'cowrite';
 const GRAPE = '#9E66FF';
 
 export default function App() {
@@ -18,7 +18,7 @@ export default function App() {
   // Group mode: the host creates an MLS group and adds everyone who joins. That group is
   // the DataStore "space" the document lives in.
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     group: true,
     onProtocolEvent: (event) => {
       if (event.type === 'data_changed' && event.space_id === room.groupId) {

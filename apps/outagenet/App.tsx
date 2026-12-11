@@ -29,7 +29,7 @@ import { CommandScreen } from './src/ui/CommandScreen';
 import { FieldScreen } from './src/ui/FieldScreen';
 import { OutageHero } from './src/ui/illustrations';
 
-const APP_ID = 'outagenet';
+const APP_LABEL = 'outagenet';
 const RESEND_MS = 8_000;
 
 export default function App() {
@@ -64,7 +64,7 @@ export default function App() {
   }, []);
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (from, data) => {
       const msg = parseMessage(data);
       if (!msg) return;

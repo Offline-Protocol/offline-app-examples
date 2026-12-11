@@ -21,7 +21,7 @@ import { FieldCollectorScreen } from '../ui/FieldCollectorScreen';
 import { OfficeEdgeScreen } from '../ui/OfficeEdgeScreen';
 import { RelayScreen } from '../ui/RelayScreen';
 
-const APP_ID = 'agrimesh';
+const APP_LABEL = 'agrimesh';
 const RESEND_MS = 8_000;
 
 export type AgriRole = 'office' | 'field' | 'relay';
@@ -63,10 +63,10 @@ export function AgriFlow({
     });
   }, []);
 
-  const relay = useMeshRelay(APP_ID);
+  const relay = useMeshRelay(APP_LABEL);
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (_from, data) => {
       const msg = parseMeshMessage(data);
       if (!msg) return;
