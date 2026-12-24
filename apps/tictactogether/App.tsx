@@ -15,7 +15,7 @@ import {
 import { Board, MARK_COLOR } from './src/ui/Board';
 import { GameScreen } from './src/ui/GameScreen';
 
-const APP_ID = 'tictactogether';
+const APP_LABEL = 'tictactogether';
 // Safety net for a message lost on the radio while the link still looked fine.
 const RESEND_MS = 5000;
 
@@ -43,7 +43,7 @@ export default function App() {
   };
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (from, data) => {
       const msg = parseMessage(data); // never trust the radio
       const current = matchRef.current;

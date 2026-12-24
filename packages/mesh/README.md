@@ -6,7 +6,7 @@ few actions; they never handle raw Bluetooth or encryption events.
 
 ```tsx
 const room = useNearbyRoom({
-  appId: 'stocksync',
+  appLabel: 'stocksync',
   onMessage: (from, data) => { /* validate `data`, then apply it */ },
   onPeerJoined: peer => { /* host: send the newcomer a snapshot */ },
 });
@@ -22,7 +22,7 @@ room.broadcast({ type: 'snapshot', items });
 1. **Start.** `host()` or `discover()` asks for Bluetooth permission (Android), starts
    one `OfflineProtocol` with only Bluetooth enabled (no internet, Nostr, Reticulum or
    relay server), makes sure the MLS encryption identity exists and waits for Bluetooth.
-2. **Advertise.** The host registers a MeshServices service `<appId>-room` whose
+2. **Advertise.** The host registers a MeshServices service `<appLabel>-room` whose
    capabilities carry the room name, and re-registers every few seconds.
 3. **Discover.** Members query that service. Answers only count when they come from a
    *direct* Bluetooth neighbor (discovery gossips across hops, and a host you cannot

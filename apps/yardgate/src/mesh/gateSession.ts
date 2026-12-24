@@ -117,10 +117,10 @@ export class GateSession {
   private displayName = '';
 
   constructor(
-    private readonly appId: string,
+    private readonly appLabel: string,
     private getCallbacks: () => YardCallbacks,
   ) {
-    this.serviceId = `${appId}${SERVICE_SUFFIX}`;
+    this.serviceId = `${appLabel}${SERVICE_SUFFIX}`;
   }
 
   subscribe = (listener: () => void) => {
@@ -140,7 +140,7 @@ export class GateSession {
     try {
       await requestNearbyPermissions();
       if (generation !== this.generation) return;
-      const p = new OfflineProtocol(bluetoothMeshProtocolConfig(this.appId, RELAY_HOPS));
+      const p = new OfflineProtocol(bluetoothMeshProtocolConfig(this.appLabel, RELAY_HOPS));
       p.on('all', this.onEvent);
       this.protocol = p;
       await p.start();

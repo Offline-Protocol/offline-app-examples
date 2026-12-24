@@ -22,7 +22,7 @@ import { RelayScreen } from '../ui/RelayScreen';
 import { SocConsoleScreen } from '../ui/SocConsoleScreen';
 import { StaffHandsetScreen } from '../ui/StaffHandsetScreen';
 
-const APP_ID = 'saferoll';
+const APP_LABEL = 'saferoll';
 const RESEND_MS = 8_000;
 
 export type SafeRollRole = 'soc' | 'staff' | 'relay';
@@ -67,10 +67,10 @@ export function SafeRollFlow({
     });
   }, []);
 
-  const relay = useMeshRelay(APP_ID);
+  const relay = useMeshRelay(APP_LABEL);
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (_from, data) => {
       const msg = parseRollcallMessage(data);
       if (!msg) return;

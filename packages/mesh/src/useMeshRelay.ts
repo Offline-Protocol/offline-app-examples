@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { MeshRelaySession, type RelayCallbacks } from './relaySession';
 
-export function useMeshRelay(appId: string, callbacks: RelayCallbacks = {}) {
+export function useMeshRelay(appLabel: string, callbacks: RelayCallbacks = {}) {
   const latest = useRef(callbacks);
   latest.current = callbacks;
-  const [session] = useState(() => new MeshRelaySession(appId, () => latest.current));
+  const [session] = useState(() => new MeshRelaySession(appLabel, () => latest.current));
 
   useEffect(
     () => () => {

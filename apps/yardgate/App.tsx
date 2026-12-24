@@ -30,7 +30,7 @@ import { GateScreen } from './src/ui/GateScreen';
 import { RelayScreen } from './src/ui/RelayScreen';
 import { YardHero } from './src/ui/illustrations';
 
-const APP_ID = 'yardgate';
+const APP_LABEL = 'yardgate';
 
 export default function App() {
   const [name, setName] = useState('');
@@ -97,7 +97,7 @@ export default function App() {
     [],
   );
 
-  const yard = useGateSession(APP_ID, {
+  const yard = useGateSession(APP_LABEL, {
     onCheckInRequest: ({ requestId, sender, method, body }) => {
       setGateActionError('');
       if (method !== CHECKIN_METHOD) {

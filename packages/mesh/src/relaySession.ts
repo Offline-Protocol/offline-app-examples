@@ -38,7 +38,7 @@ export class MeshRelaySession {
   private neighbors = new Set<string>();
 
   constructor(
-    private readonly appId: string,
+    private readonly appLabel: string,
     private getCallbacks: () => RelayCallbacks,
   ) {}
 
@@ -59,7 +59,7 @@ export class MeshRelaySession {
     try {
       await requestNearbyPermissions();
       if (generation !== this.generation) return;
-      const p = new OfflineProtocol(bluetoothMeshProtocolConfig(this.appId, RELAY_HOPS));
+      const p = new OfflineProtocol(bluetoothMeshProtocolConfig(this.appLabel, RELAY_HOPS));
       p.on('all', this.onEvent);
       this.protocol = p;
       await p.start();
@@ -84,7 +84,7 @@ export class MeshRelaySession {
   };
 
   private fail(error: unknown) {
-    if (__DEV__) console.warn(`[${this.appId}:relay]`, errorMessage(error));
+    if (__DEV__) console.warn(`[${this.appLabel}:relay]`, errorMessage(error));
     this.stop();
     this.update({ ...IDLE, status: 'error', error: errorMessage(error) });
   }

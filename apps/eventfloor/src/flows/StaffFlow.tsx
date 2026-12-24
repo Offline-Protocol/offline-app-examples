@@ -11,7 +11,7 @@ import { RelayScreen } from '../ui/RelayScreen';
 import { StaffReceiverScreen } from '../ui/StaffReceiverScreen';
 import { StaffSenderScreen } from '../ui/StaffSenderScreen';
 
-const APP_ID = 'eventfloor';
+const APP_LABEL = 'eventfloor';
 
 export type StaffRole = 'sender' | 'receiver' | 'relay';
 
@@ -31,10 +31,10 @@ export function StaffFlow({
   const sessionRef = useRef(session);
   sessionRef.current = session;
 
-  const relay = useMeshRelay(APP_ID);
+  const relay = useMeshRelay(APP_LABEL);
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     group: true,
     onMessage: (_from, data) => {
       const msg = parseStaffMessage(data);

@@ -31,7 +31,7 @@ export type RoomPeer = { id: string; name: string };
 
 export type RoomOptions = {
   /** Must be identical on every device of the app. Scopes BLE, discovery and storage. */
-  appId: string;
+  appLabel: string;
   /** Host creates an MLS group and adds every joiner, for the SDK's DataStore. */
   group?: boolean;
 };
@@ -119,7 +119,7 @@ export class NearbyRoom {
     private readonly options: RoomOptions,
     private readonly callbacks: () => RoomCallbacks,
   ) {
-    this.serviceId = `${options.appId}-room`;
+    this.serviceId = `${options.appLabel}-room`;
   }
 
   // ---------------------------------------------------------------- public API
@@ -246,7 +246,7 @@ export class NearbyRoom {
   }
 
   private fail(error: unknown) {
-    log(this.options.appId, 'error', errorMessage(error));
+    log(this.options.appLabel, 'error', errorMessage(error));
     this.stop();
     this.update({ ...IDLE, status: 'error', error: errorMessage(error) });
   }
@@ -400,7 +400,7 @@ export class NearbyRoom {
         await this.services.discoverServices(this.serviceId);
       }
     } catch (error) {
-      log(this.options.appId, 'discovery retrying', errorMessage(error));
+      log(this.options.appLabel, 'discovery retrying', errorMessage(error));
     } finally {
       this.discoveryInFlight = false;
     }
@@ -432,7 +432,7 @@ export class NearbyRoom {
     if (firstSeen === undefined || Date.now() - firstSeen < NEIGHBOR_SETTLE_MS) return; // the tick retries
     this.lastJoinRequestAt = Date.now();
     await p.sendConnectionRequest({ recipient: hostId, senderName: this.name }).catch(error => {
-      log(this.options.appId, 'join request failed', errorMessage(error));
+      log(this.options.appLabel, 'join request failed', errorMessage(error));
     });
   }
 
@@ -446,7 +446,7 @@ export class NearbyRoom {
     }
     if (this.snapshot.status !== 'hosting') return; // still starting; the joiner retries
     await p.acceptConnectionRequest({ recipient: peerId, accepterName: this.name }).catch(error => {
-      log(this.options.appId, 'accept failed', errorMessage(error));
+      log(this.options.appLabel, 'accept failed', errorMessage(error));
     });
     this.accepted.set(peerId, cleanName(peerName, 'Guest'));
     this.backInRange(peerId);
@@ -484,7 +484,7 @@ export class NearbyRoom {
           this.invited.add(peer.id);
           await this.sendEnvelope(peer.id, { t: 'group', id: groupId });
         } catch (error) {
-          log(this.options.appId, 'group invite retrying', errorMessage(error));
+          log(this.options.appLabel, 'group invite retrying', errorMessage(error));
         }
       }
     } finally {
@@ -591,11 +591,11 @@ const IDLE: Omit<RoomSnapshot, 'localId'> = {
   groupId: null,
 };
 
-function protocolConfig({ appId, group = false }: RoomOptions): ProtocolConfig {
+function protocolConfig({ appLabel, group = false }: RoomOptions): ProtocolConfig {
   // Star rooms: 1 hop. Group mode: 3 hops so the host can relay MLS group traffic.
-  return bluetoothMeshProtocolConfig(appId, group ? 3 : 1);
+  return bluetoothMeshProtocolConfig(appLabel, group ? 3 : 1);
 }
 
-function log(appId: string, ...args: unknown[]) {
-  if (__DEV__) console.log(`[${appId}]`, ...args);
+function log(appLabel: string, ...args: unknown[]) {
+  if (__DEV__) console.log(`[${appLabel}]`, ...args);
 }

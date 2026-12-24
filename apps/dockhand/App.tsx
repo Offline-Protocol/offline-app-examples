@@ -43,7 +43,7 @@ import { FleetBar, FleetSheet } from './src/ui/FleetBar';
 import { DockHero } from './src/ui/illustrations';
 import { YardScreen } from './src/ui/YardScreen';
 
-const APP_ID = 'dockhand';
+const APP_LABEL = 'dockhand';
 const RESEND_MS = 8_000;
 /** No signal is the normal case, so sync just keeps trying while there is work. */
 const AUTO_SYNC_MS = 15_000;
@@ -73,7 +73,7 @@ export default function App() {
   }
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (from, data) => void handleMessage(from, data),
     onPeerJoined: (peer) => {
       if (room.role === 'host')

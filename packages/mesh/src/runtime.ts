@@ -24,11 +24,11 @@ export async function waitForBluetooth(p: OfflineProtocol): Promise<boolean> {
 }
 
 /** Bluetooth-only mesh config; `relayHops` > 1 enables store-and-forward for multi-hop demos. */
-export function bluetoothMeshProtocolConfig(appId: string, relayHops: number): ProtocolConfig {
+export function bluetoothMeshProtocolConfig(appLabel: string, relayHops: number): ProtocolConfig {
   const hops = Math.max(1, relayHops);
   const relay = hops > 1;
   return {
-    appId,
+    appLabel,
     profile: 'default',
     transports: {
       ble: { enabled: true },

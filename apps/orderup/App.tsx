@@ -20,7 +20,7 @@ import { BellArt } from './src/ui/illustrations';
 import { KitchenScreen } from './src/ui/KitchenScreen';
 import { OrderScreen } from './src/ui/OrderScreen';
 
-const APP_ID = 'orderup';
+const APP_LABEL = 'orderup';
 const RESEND_MS = 10_000;
 
 // The kitchen display hosts the room; waiters' devices join it.
@@ -34,7 +34,7 @@ export default function App() {
   const waiterRef = useRef(waiter);
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (from, data) => {
       const msg = parseMessage(data); // never trust the radio
       if (msg?.type === 'place' && room.role === 'host') {

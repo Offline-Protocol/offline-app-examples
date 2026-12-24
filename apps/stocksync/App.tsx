@@ -17,7 +17,7 @@ import { useScanner } from './src/scanner';
 import { StoreHero } from './src/ui/illustrations';
 import { InventoryScreen } from './src/ui/inventory';
 
-const APP_ID = 'stocksync';
+const APP_LABEL = 'stocksync';
 
 export default function App() {
   const [name, setName] = useState('');
@@ -36,7 +36,7 @@ export default function App() {
     });
 
   const room = useNearbyRoom({
-    appId: APP_ID,
+    appLabel: APP_LABEL,
     onMessage: (_from, data) => {
       const message = parseMessage(data);
       if (!message) return;

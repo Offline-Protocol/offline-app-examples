@@ -123,18 +123,20 @@ pnpm test
 CI runs these checks and builds every app for iOS (simulator) and Android on each
 pull request.
 
-## App ids
+## App labels
 
-Each app passes a fixed `appId` (for example `'stocksync'`) to the SDK's
-`ProtocolConfig`. On the mesh SDK this id scopes Bluetooth pairing, service
+Each app passes a fixed `appLabel` (for example `'stocksync'`) to the SDK's
+`ProtocolConfig`. On the mesh SDK this label scopes Bluetooth pairing, service
 discovery and on-device storage, so every phone running the same app must use
 the same value, and different apps should use different values. It is not a
-secret.
+secret. Before SDK 0.35 this field was called `appId`; only the name changed,
+so the values these apps use are the same as before.
 
 These examples do not use the developer portal. When you build your own app and
 add portal features (OfflineID sign-in or SDK telemetry), create an application at
 [dev.offlineprotocol.com](https://dev.offlineprotocol.com) and use its
-**Application ID** (`app_...`) where those APIs ask for an app id. Never put an
+**Application ID** (`app_...`) where those APIs ask for an app id. That ID is
+separate from the app label: never use one as the other. Never put an
 API key in that field or anywhere in app source code. See
 [Get an API key](https://www.offlineprotocol.com/docs/getting-started/get-api-key).
 
